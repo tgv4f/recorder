@@ -1,0 +1,18 @@
+[package]
+name = "tgv4f-recorder"
+version = "0.1.0"
+edition = "2024"
+description = "Telegram: Voice for Fun — Rust voice chat recorder (per-SSRC) and full-featured player"
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+anyhow = "1"
+chrono = "0.4"
+ferogram = { version = "0.6.8", features = ["parsers"] }
+ntgcalls = "=4.0.0-beta07"
+serde = { version = "1", features = ["derive"] }
+tgcalls = "0.4.0-beta4"
+tokio = { version = "1", features = ["full"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

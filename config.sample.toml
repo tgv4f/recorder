@@ -1,0 +1,51 @@
+[session]
+# Session file path (created automatically on first login)
+path = "tgv4f.session"
+api_id = 123456
+api_hash = "1234567890abcdef1234567890abcdef"
+
+[control]
+# Command prefix in Telegram chats (e.g. "!play", "!rec")
+prefix = "!"
+# Chat ID where commands are accepted (optional; if omitted, accepts in any chat for allowed users or Saved Messages)
+# control_chat_id = -1001234567890
+# Restrict commands to specific user IDs (empty = only self / outgoing messages)
+allowed_user_ids = []
+# Default voice chat ID when omitted in commands
+# default_chat_id = -1001234567890
+# Where recorded voice segments are uploaded (optional; if omitted, only saved locally unless overridden)
+# send_to_chat_id = -1001234567890
+
+[recorder]
+# Directory for saved audio segments
+output_dir = "recordings"
+# Sample rate for incoming PCM capture (Telegram WebRTC uses 48000 Hz)
+sample_rate = 48000
+# Number of channels (1 = mono, 2 = stereo)
+channels = 2
+# RMS amplitude threshold (0.0..1.0) below which audio is treated as silence
+silence_threshold = 0.01
+# Flush a speaker's segment after this many seconds of continuous silence
+silence_duration_secs = 2.5
+# Maximum segment duration before forced flush (seconds)
+max_segment_secs = 30.0
+# Minimum non-silent audio duration required to save/upload a segment (seconds)
+min_segment_secs = 0.5
+# Flush stale buffers if no frames arrived for this many seconds
+stale_timeout_secs = 4.0
+# Refresh participant SSRC <-> user_id map every N seconds
+participants_poll_secs = 3.0
+# Save segments to disk (WAV or OGG/Opus if ffmpeg is available)
+save_local = true
+# Upload recorded segments to Telegram (requires send_to_chat_id or chat where !rec was run)
+upload_to_telegram = true
+# Prefer OGG/Opus via ffmpeg when available (required for Telegram voice-note waveform bubble); falls back to WAV
+prefer_opus = true
+
+[player]
+# Directory for downloaded Telegram audio attachments
+downloads_dir = "downloads"
+# Leave voice chat automatically if no other participants remain for N seconds (0 = disabled)
+empty_chat_timeout_secs = 60
+# Delete downloaded Telegram temporary tracks after playback finishes
+cleanup_downloads = true

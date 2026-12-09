@@ -1,0 +1,8 @@
+/target
+Cargo.lock
+config.toml
+*.session
+*.session-*
+recordings/
+downloads/
+logs/
